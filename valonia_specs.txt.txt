@@ -1,0 +1,102 @@
+================================================================================
+ESPECIFICACIÓN TÉCNICA Y DISEÑO DE MUNDO ABIERTO: VALONIA (E.M.R.G.V)
+Plataforma objetivo: Minecraft Bedrock Edition (Consola PS4 - Versión v26.62)
+================================================================================
+
+1. OBJETIVO GENERAL Y ARQUITECTURA DE RENDIMIENTO (CRÍTICO PARA PS4)
+Construir un ecosistema de mundo abierto geopolítico, militar, policial y civil con múltiples países, guerra activa, economía/roles dinámicos, persecuciones estilo GTA, carreteras/vehículos funcionales y mando táctico.
+Dado que se ejecutará en Minecraft Bedrock v26.62 en consola PS4, es obligatorio aplicar las siguientes reglas técnicas:
+- Nunca generar millones de entidades ni cargas masivas simultáneas.
+- Toda generación de NPCs, tráfico, patrullas, tropas, blindados y eventos debe funcionar mediante un sistema de streaming por distancia/chunks (radio dinámico alrededor de cada jugador activo) y limpieza automática (despawn controlado) cuando los jugadores se alejan.
+- Las cifras macro (como los 60 millones de habitantes de Valonia o los 10 millones de FalcoNova City) se representan mediante variables globales, estadísticas de estado, densidad ambiental controlada en rango cercano y eventos regionales, manteniendo la consola estable.
+- Diseño modular en Behavior Packs / Resource Packs / Script API (si aplica a la versión) y sistemas de comandos/scoreboards/tags limpios, sin bucles pesados en cada tick.
+
+--------------------------------------------------------------------------------
+2. SISTEMA DE PAÍSES, CUPOS DE ROLES Y SUSTITUCIÓN DINÁMICA DE NPCs
+--------------------------------------------------------------------------------
+2.1. Selección al entrar:
+- Al conectarse, el jugador accede a un menú/interfaz de selección de Nación y Rol.
+- Cada rol tiene un límite de plazas (cupos) estricto por país y se adapta al sistema político de cada nación (democracia parlamentaria/federal, dictadura militar, imperio, federación, etc.). Si un cupo está lleno, el rol aparece bloqueado hasta que quede libre.
+
+2.2. Sustitución dinámica de NPCs (Mecánica Central):
+- Por defecto, todos los países operan de forma autónoma con NPCs especializados que cubren todos los puestos públicos, militares, policiales, fronterizos, médicos, logísticos y civiles.
+- Cuando un jugador elige y ocupa un puesto concreto (por ejemplo, Presidente, Ministro de Defensa, Comisario, Jefe de Aduanas o General), el sistema detecta la ocupación del cupo y desactiva la función institucional de los NPCs de ese cargo, convirtiéndolos en NPCs civiles normales (o reasignándolos) para evitar duplicidades de mando y hacer que el mundo reaccione a la presencia real de jugadores.
+- Si el jugador abandona el cargo o sale de la partida, el sistema puede devolver el puesto a gestión automática por NPCs tras un tiempo de gracia.
+
+2.3. Catálogo amplio de roles (para hacer el multijugador profundo):
+A) Alta Política y Administración:
+- Presidente / Jefe de Estado (1 cupo por país; en dictaduras/imperios: Líder Supremo / Emperador).
+- Primer Ministro / Canciller (1 cupo en sistemas parlamentarios).
+- Ministros / Secretarios de Estado (hasta 5 cupos: Defensa, Interior/Seguridad, Economía/Infraestructuras, Asuntos Exteriores, Justicia/Inteligencia).
+- Gobernador Estatal / Regional (1 cupo por estado/provincia).
+- Alcalde / Gestor Urbano (1 cupo por ciudad principal).
+- Juez / Fiscal del Estado (2-3 cupos).
+
+B) Fuerzas de Seguridad y Orden Público:
+- Policía Local (tráfico urbano, patrullaje municipal, infracciones menores).
+- Policía Nacional (seguridad ciudadana, investigación criminal, orden público).
+- Policía Federal (delitos interestatales, corrupción, crimen organizado, escolta institucional).
+- Guardia Civil (vigilancia rural, carreteras interurbanas, control territorial y apoyo táctico).
+- Guardia de Asalto (unidades antidisturbios, intervención rápida, redadas de alto riesgo).
+
+C) Defensa, Fronteras e Inteligencia:
+- General del Ejército / Jefe del Estado Mayor (1-2 cupos).
+- Comandante de Guardia Nacional (1-2 cupos; reserva estratégica y defensa interior).
+- Oficiales y Soldados de Infantería / Blindados / Artillería / Aviación.
+- Guardia Fronterizo / Agente de Aduanas (control de murallas, pasos fronterizos, documentación y contrabando).
+- Agente de Inteligencia / Contraespionaje (infiltración, detección de sabotajes, seguimiento de objetivos).
+
+D) Servicios Públicos, Economía y Vida Civil:
+- Médico / Paramédico de Emergencias (rescate y atención en zonas de conflicto o accidentes).
+- Ingeniero / Técnico de Infraestructuras (reparación de carreteras, murallas, red eléctrica y bases).
+- Transportista / Logística (abastecimiento entre ciudades y bases militares).
+- Periodista / Corresponsal de Guerra (cobertura de eventos, emisiones de noticias globales).
+- Ciudadano Civil / Comerciante / Empresario.
+- Contrabandista / Insurgente / Banda Criminal (roles al margen de la ley que interactúan con el sistema de búsqueda y fronteras).
+
+--------------------------------------------------------------------------------
+3. MAPA GEOPOLÍTICO, NACIONES Y FACCIONES
+--------------------------------------------------------------------------------
+3.1. VALONIA (E.M.R.G.V - Estado Parlamentario y Federal):
+- Organización territorial: dividida en 10 estados federados, con múltiples ciudades, pueblos, zonas industriales, áreas rurales y red nacional de carreteras.
+- Población de referencia: 60.000.000 de habitantes a nivel nacional.
+- Capital: FalcoNova City (10.000.000 de habitantes de referencia; mayor centro urbano, financiero, político y de transporte del país).
+- Cuerpos de seguridad y defensa completos: Policía Local, Policía Nacional, Policía Federal, Guardia Civil, Guardia de Asalto, Guardia Nacional y Ejército Regular.
+- Defensa perimetral: Valonia está protegida en sus fronteras terrestres por una gran muralla fortificada, torres de vigilancia, puestos fronterizos funcionales (con barreras, revisión, alarmas y cierre de emergencia) y bases militares desplegadas estratégicamente.
+
+3.2. IRISIA DEL NORTE e IRISIA CENTRAL (Guerra Civil Activa):
+- Irisia del Norte: régimen democrático con fuerzas leales y apoyo de aliados.
+- Irisia Central: régimen dictatorial fuertemente militarizado.
+- Estado del conflicto: ambas naciones están en guerra civil abierta. El territorio entre ambas presenta frentes de batalla dinámicos, zonas destruidas, controles militares, escaramuzas generadas por proximidad, bombardeos/efectos ambientales y crisis de refugiados o incursiones cerca de fronteras vecinas.
+
+3.3. RESTO DE POTENCIAS Y PAÍSES DEL MUNDO:
+- Federación AFFD: bloque federal con peso diplomático, comercial y militar propio.
+- Zapinasem: nación soberana con intereses estratégicos y rutas comerciales/fronterizas propias.
+- Afgesastan: territorio complejo con facciones locales, terreno difícil y focos de inestabilidad o insurgencia.
+- Imperium ASTRATA: una de las mayores superpotencias militares y geopolíticas del mundo; dispone de doctrina militar pesada, gran proyección de fuerza y capacidad de intervenir o presionar a otras naciones.
+
+--------------------------------------------------------------------------------
+4. MECÁNICAS JUGABLES: ESTRELLAS TIPO GTA, VEHÍCULOS Y MANDO
+--------------------------------------------------------------------------------
+4.1. Sistema de Búsqueda / Estrellas (estilo GTA):
+- Aplicable a roles civiles, criminales o cualquier jugador que cometa delitos/infracciones dentro de una jurisdicción.
+- Escala de 1 a 5 (o 6) estrellas según gravedad (conducción temeraria, agresión, cruce ilegal de frontera, ataque a agentes o terrorismo):
+  * 1 Estrella: advertencia y patrullas de Policía Local cercanas.
+  * 2 Estrellas: persecución activa de Policía Local y Policía Nacional.
+  * 3 Estrellas: bloqueos de carretera, Guardia Civil y Policía Federal.
+  * 4 Estrellas: intervención de Guardia de Asalto y cierre de puestos fronterizos cercanos.
+  * 5+ Estrellas: despliegue de Guardia Nacional y Ejército con vehículos blindados en el radio del jugador.
+- Las unidades perseguidoras aparecen por proximidad en carreteras/puntos válidos y dejan de perseguir si el jugador logra perderlas de vista y enfriar el nivel de búsqueda.
+
+4.2. Carreteras funcionales y Vehículos:
+- Red de carreteras conectando estados, ciudades, puestos fronterizos y bases militares, con señalización, peajes/controles y tráfico civil NPC generado por cercanía.
+- Vehículos funcionales (coches civiles, patrullas policiales, furgones de asalto, camiones logísticos, vehículos militares y tanques/blindados) con control adaptado a Bedrock y límites de spawn simultáneo para proteger los FPS en PS4.
+
+4.3. Sistema de Mando para Altos Cargos:
+- Quienes ocupen puestos como Presidente, Ministro de Defensa o General del Ejército disponen de herramientas de mando (ítems tácticos, menús de órdenes o paneles de comando) para:
+  * Ordenar patrullas, refuerzos, bloqueos fronterizos o despliegues de tropas/blindados en zonas seleccionadas.
+  * Declarar estados de alerta, ley marcial o apertura/cierre de fronteras.
+  * Coordinar intervenciones en conflictos (como apoyar a un bando en la guerra de las Irisias o defenderse frente al Imperium ASTRATA).
+
+--------------------------------------------------------------------------------
+5. EVENTOS
